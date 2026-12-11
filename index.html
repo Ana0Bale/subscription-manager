@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>UnFee</title>
+  <meta name="description" content="Team 2 Living Project Portal for Subscription Manager (UnFee / SubEase) — CS 4390/5388." />
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem("subease-portal-theme");
+        if (t !== "light" && t !== "dark") {
+          t = "dark";
+        }
+        document.documentElement.setAttribute("data-theme", t);
+      } catch (e) {
+        document.documentElement.setAttribute("data-theme", "dark");
+      }
+    })();
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/style.css" />
+  <style>
+    .roadmap-list {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+      margin-top: 1.5rem;
+    }
+
+    .hero__logo {
+      height: 64px;
+      width: auto;
+      margin-bottom: 2.5rem;
+      display: block;
+    }
+
+    .logo--light {
+      height: 109px;
+      margin-bottom: -0.25rem;
+    }
+
+    [data-theme="dark"] .logo--light { display: none; }
+    [data-theme="light"] .logo--dark { display: none; }
+
+    .proto-shell {
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      background: #080d1a;
+      padding: 0.5rem;
+      margin-top: 1.15rem;
+    }
+
+    .proto-shell iframe {
+      width: 100%;
+      height: 560px;
+      border: none;
+      border-radius: 8px;
+      display: block;
+    }
+
+    .roadmap-sketches {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0.85rem;
+      margin-top: 1.15rem;
+    }
+
+    .roadmap-sketch-item {
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      background: var(--bg);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .roadmap-sketch-item img {
+      width: 100%;
+      height: 210px;          /* Mismo alto exacto para los 4 */
+      object-fit: contain;
+      padding: 6px;      /* Rellena el cuadro parejo; cambia a 'contain' si no quieres recortar nada */
+      object-position: top;   /* Prioriza la parte superior de cada pantalla */
+      display: block;
+      background: #ffffff;
+    }
+
+    .roadmap-sketch-item span {
+      padding: 0.5rem 0.65rem;
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--muted);
+      border-top: 1px solid var(--border);
+      text-align: center;
+    }
+
+    @media (max-width: 768px) {
+      .roadmap-sketches {
+        grid-template-columns: repeat(2, 1fr); /* 2x2 en celular */
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="brand" href="index.html">
+        <span class="brand__text">
+          <span class="pill">🟢 Prototype Active</span>
+        </span>
+      </a>
+      <button type="button" class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu">
+        <span class="nav-toggle__bars" aria-hidden="true"><span></span><span></span><span></span></span>
+      </button>
+      <nav class="site-nav" id="site-nav" aria-label="Primary">
+        <a href="index.html" class="is-active">Home</a>
+        <a href="about.html">About Us</a>
+        <a href="sprint1.html">Sprint 1</a>
+        <a href="sprint2.html">Sprint 2</a>
+        <a href="sprint3.html">Sprint 3</a>
+        <a href="sprint4.html">Sprint 4</a>
+        <a href="sprint5.html">Sprint 5</a>
+        <a href="prototype.html">Prototype</a>
+      </nav>
+      <div class="header-actions">
+        <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Switch to light mode">
+          <span data-icon="sun" aria-hidden="true">☀️</span>
+          <span data-icon="moon" aria-hidden="true">🌙</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero container">
+      <img
+        src="assets/docs/unfee-logo-transparent.png"
+        alt="UnFee logo"
+        class="hero__logo logo--dark"
+      />
+      <img
+        src="assets/docs/unfee-logo-black-text.png"
+        alt="UnFee logo"
+        class="hero__logo logo--light"
+      />
+      <p class="hero__lede">
+        Consumers lose money on forgotten recurring subscriptions and quiet small charges that add up—because monthly fees feel too minor to notice until years of waste pile up.
+      </p>
+      <div class="hero__actions">
+        <a class="btn btn--primary" href="prototype.html">View Prototype →</a>
+        <a class="btn btn--ghost" href="sprint1.html">View Sprints</a>
+      </div>
+    </section>
+
+    <!-- Roadmap -->
+    <section class="section container" style="padding-top: 0;" aria-labelledby="roadmap-title">
+      <p class="section__eyebrow">Roadmap</p>
+      <h2 class="section__title" id="roadmap-title">Sprint roadmap</h2>
+
+      <div class="roadmap-list">
+        <!-- Sprint 1 -->
+        <article class="card roadmap-card">
+          <div class="roadmap-card__top">
+            <span class="card__label" style="margin:0;">Phase 1</span>
+            <span class="pill pill--muted">⚪ Completed</span>
+          </div>
+          <h3>Sprint 1</h3>
+          <div class="tags" style="margin-top:1rem;">
+            <span class="tag tag--lilac">Market Research</span>
+            <span class="tag tag--peach">Strategy</span>
+            <span class="tag tag--cyan">Project Charter</span>
+          </div>
+          <ul class="card__body">
+            <li><strong>User Discovery:</strong> 18 qualitative interviews confirmed $100+ lost over 2 years on forgotten trials and small recurring fees ($2–$10/mo).</li>
+            <li><strong>Strategic Pivot:</strong> Shifted from basic expense tracking to multi-year cost projection and step-by-step merchant cancellation guidance.</li>
+            <li><strong>Privacy-First Scope:</strong> Defined Project Charter boundaries around a lightweight manual logging flow with zero direct banking API access required.</li>
+          </ul>
+          <a class="btn btn--ghost btn--sm" href="sprint1.html" style="margin-top:1.15rem;">Open Sprint 1 Document →</a>
+        </article>
+
+        <!-- Sprint 2 -->
+        <article class="card roadmap-card">
+          <div class="roadmap-card__top">
+            <span class="card__label" style="margin:0;">Phase 2</span>
+            <span class="pill pill--muted">⚪ Completed</span>
+          </div>
+          <h3>Sprint 2</h3>
+          <div class="tags" style="margin-top:1rem;">
+            <span class="tag tag--peach">Business Case</span>
+            <span class="tag tag--cyan">Estimation</span>
+            <span class="tag tag--lilac">ROI Analysis</span>
+          </div>
+          <ul class="card__body">
+            <li><strong>Dual-Method Estimation:</strong> Function Points yielded 264–528 team hours (44 FPs) and Use-Case Points yielded 600 hours (30 UCPs), establishing a 495-hour baseline.</li>
+            <li><strong>Budget &amp; Timeline:</strong> Scoped to a 3-month delivery schedule at $12,375–$15,000 loaded labor cost with $0 infrastructure overhead using free cloud hosting.</li>
+            <li><strong>Breakeven &amp; GO Decision:</strong> Just 250 active users (saving ~$60/year each) recover development costs in Year 1, delivering a 100% net ROI in Year 2.</li>
+          </ul>
+          <a class="btn btn--ghost btn--sm" href="sprint2.html" style="margin-top:1.15rem;">Open Sprint 2 Document →</a>
+        </article>
+
+        <!-- Sprint 3 -->
+        <article class="card roadmap-card">
+          <div class="roadmap-card__top">
+            <span class="card__label" style="margin:0;">Phase 3</span>
+            <span class="pill pill--muted">⚪ Completed</span>
+          </div>
+          <h3>Sprint 3</h3>
+          <div class="tags" style="margin-top:1rem;">
+            <span class="tag tag--lilac">Interviews</span>
+            <span class="tag tag--peach">Competitors</span>
+            <span class="tag tag--cyan">Dark Patterns</span>
+          </div>
+
+          <p style="margin-top: 1rem;"><strong>Common Findings:</strong></p>
+          <ul class="card__body">
+            <li>6-stage qualitative interviews uncovered difficult cancellation processes and 15-minute merchant retention loops.</li>
+            <li>Unexpected charges and physical documentation hurdles trap users into paying for unused services.</li>
+            <li>Strong demand for free, simple subscription management tools without "subscription fatigue."</li>
+          </ul>
+
+          <p style="margin-top: 1rem;"><strong>Our Competitors:</strong></p>
+          <ul class="card__body">
+            <li><strong>Rocket Money:</strong> Privacy concerns regarding full bank account access.</li>
+            <li><strong>Apple Settings:</strong> Limited strictly to subscriptions billed through Apple.</li>
+            <li><strong>Paid Budgeting Apps:</strong> Users are reluctant to pay monthly fees just to manage their expenses.</li>
+          </ul>
+
+          <p style="margin-top: 1rem;"><strong>Our Advantages:</strong></p>
+          <ul class="card__body">
+            <li>Privacy-first approach (no bank credentials required).</li>
+            <li>No additional fees during early release.</li>
+            <li>Coverage of non-Apple subscriptions (gyms, web trials, direct debits).</li>
+            <li>Step-by-step cancellation guidance to bypass dark patterns.</li>
+          </ul>
+          <a class="btn btn--ghost btn--sm" href="sprint3.html" style="margin-top:1.15rem;">Open Sprint 3 Document →</a>
+        </article>
+
+        <!-- Sprint 4 -->
+        <article class="card roadmap-card">
+          <div class="roadmap-card__top">
+            <span class="card__label" style="margin:0;">Phase 4</span>
+            <span class="pill pill--muted">⚪ Completed</span>
+          </div>
+          <h3>Sprint 4</h3>
+          <div class="tags" style="margin-top:1rem;">
+            <span class="tag tag--cyan">Service Levels</span>
+            <span class="tag tag--lilac">Postmortem</span>
+            <span class="tag tag--peach">Sketches</span>
+          </div>
+          <ul class="card__body">
+            <li><strong>Reliability Targets (SLOs):</strong> Defined 99% unwanted fee resolution and 99% on-time renewal alerts delivered ≥48 hours before billing (1% error budget).</li>
+            <li><strong>Governance &amp; Blameless Review:</strong> Established a 3-tier incident escalation matrix and a 24-hour internal freeze rule to eliminate integration bottlenecks.</li>
+            <li><strong>UI Foundation:</strong> Created 4 core paper sketches mapping the centralized dashboard, savings tracker, 48-hour renewal alert modal, and cancellation flow.</li>
+          </ul>
+          <!-- 4 Sketches Grid -->
+          <div class="roadmap-sketches">
+            <figure class="roadmap-sketch-item">
+              <img src="assets/docs/sketch1.png" alt="Sketch 1: Renewal Alert Modal" loading="lazy" />
+              <span>Renewal Alert</span>
+            </figure>
+            <figure class="roadmap-sketch-item">
+              <img src="assets/docs/sketch2.png" alt="Sketch 2: Savings Tracker" loading="lazy" />
+              <span>Savings Tracker</span>
+            </figure>
+            <figure class="roadmap-sketch-item">
+              <img src="assets/docs/sketch3.png" alt="Sketch 3: Centralized Dashboard" loading="lazy" />
+              <span>Dashboard</span>
+            </figure>
+            <figure class="roadmap-sketch-item">
+              <img src="assets/docs/sketch4.png" alt="Sketch 4: Cancellation Flow" loading="lazy" />
+              <span>Cancellation Flow</span>
+            </figure>
+          </div>
+          <a class="btn btn--ghost btn--sm" href="sprint4.html" style="margin-top:1.15rem;">Open Sprint 4 Document →</a>
+        </article>
+
+        <!-- Sprint 5 -->
+        <article class="card roadmap-card">
+          <div class="roadmap-card__top">
+            <span class="card__label" style="margin:0;">Phase 5</span>
+            <span class="pill pill--muted">⚪ Completed</span>
+          </div>
+          <h3>Sprint 5</h3>
+          <div class="tags" style="margin-top:1rem;">
+            <span class="tag tag--peach">High-Fidelity Mockups</span>
+            <span class="tag tag--lilac">UX Design Write-Up</span>
+          </div>
+          <ul class="card__body">
+            <li><strong>Figma Design System:</strong> Upgraded paper sketches into high-fidelity mobile screens across 4 core destinations (<em>Home</em>, <em>Subscriptions</em>, <em>Insights</em>, and <em>Account</em>).</li>
+            <li><strong>Proactive Renewal Timeline:</strong> Grouped upcoming charges chronologically (<em>Tomorrow</em>, <em>Nov 15</em>, <em>Nov 18</em>) with direct "Keep" or "Cancel" actions.</li>
+            <li><strong>Anti-Dark-Pattern Offboarding:</strong> Surfaced plain-language, merchant-specific cancellation steps within two taps of the primary dashboard.</li>
+          </ul>
+          <!-- 5 High-Fidelity Mockups Grid -->
+          <div class="roadmap-sketches roadmap-sketches--5">
+            <figure class="roadmap-sketch-item">
+              <img src="assets/docs/mockup3.png" alt="Mockup 3: Create Account" loading="lazy" />
+              <span>Create Account</span>
+            </figure>
+            <figure class="roadmap-sketch-item">
+              <img src="assets/docs/mockup4.png" alt="Mockup 4: Subscriptions" loading="lazy" />
+              <span>Subscriptions</span>
+            </figure>
+            <figure class="roadmap-sketch-item">
+              <img src="assets/docs/mockup2.png" alt="Mockup 2: Manage Subscriptions" loading="lazy" />
+              <span>Manage</span>
+            </figure>
+            <figure class="roadmap-sketch-item">
+              <img src="assets/docs/mockup5.png" alt="Mockup 5: Cancellation Process" loading="lazy" />
+              <span>Cancellation Process</span>
+            </figure>
+          </div>
+          <a class="btn btn--ghost btn--sm" href="sprint5.html" style="margin-top:1.15rem;">Open Sprint 5 Document →</a>
+        </article>
+
+        <!-- Phase 6: Prototype -->
+        <article class="card roadmap-card is-active">
+          <div class="roadmap-card__top">
+            <span class="card__label" style="margin:0;">Phase 6</span>
+            <span class="pill">🟢 Live Interactive</span>
+          </div>
+          <h3>Prototype</h3>
+          <div class="tags" style="margin-top:1rem;">
+            <span class="tag tag--peach">Prototype</span>
+          </div>
+          <div class="proto-shell">
+            <iframe
+              src="https://embed.figma.com/proto/WDqp1F64u73bJYgxtVJsfx/UnFee--Subscription-Manager-App?node-id=73-5&p=f&scaling=scale-down&content-scaling=fixed&page-id=0%3A1&starting-point-node-id=73%3A5&show-proto-sidebar=0&embed-host=share"
+              allowfullscreen
+              loading="lazy"
+              title="UnFee Interactive Prototype"
+            ></iframe>
+          </div>
+          <a class="btn btn--primary btn--sm" href="prototype.html" style="margin-top:1.15rem;">Open Fullscreen Prototype →</a>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <span>Team 2 · UnFee Subscription Manager — CS 4390/5388</span>
+      <a href="prototype.html">Launch Interactive Prototype →</a>
+    </div>
+  </footer>
+
+  <script src="assets/js/main.js"></script>
+</body>
+</html>

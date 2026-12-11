@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sprint 3 Deliverables — UnFee</title>
+  <meta name="description" content="Team 2 Living Project Portal for Subscription Manager (UnFee / SubEase) — CS 4390/5388." />
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem("subease-portal-theme");
+        if (t !== "light" && t !== "dark") {
+          t = "dark";
+        }
+        document.documentElement.setAttribute("data-theme", t);
+      } catch (e) {
+        document.documentElement.setAttribute("data-theme", "dark");
+      }
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/style.css" />
+  <style>
+    .tab-nav {
+      display: flex;
+      gap: 12px;
+      margin-bottom: 2rem;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 10px;
+    }
+    .tab-btn {
+      background: none;
+      border: 1px solid transparent;
+      font-size: 0.95rem;
+      font-weight: 600;
+      padding: 8px 16px;
+      cursor: pointer;
+      color: var(--muted);
+      border-radius: var(--pill);
+      transition: var(--ease);
+    }
+    .tab-btn:hover {
+      color: var(--text);
+      background: var(--card);
+    }
+    .tab-btn.active {
+      background-color: var(--accent);
+      color: #ffffff;
+    }
+    .tab-pane {
+      display: none;
+    }
+    .tab-pane.active {
+      display: block;
+    }
+    .content-card {
+      background: #ffffff !important;
+      color: #111827 !important;
+      border: 1px solid #e5e7eb !important;
+      border-radius: var(--radius);
+      padding: 2rem;
+      margin-bottom: 2rem;
+      box-shadow: var(--shadow);
+      line-height: 1.6;
+    }
+    .content-card h1, .content-card h2, .content-card h3, .content-card h4,
+    .content-card p, .content-card span, .content-card strong, .content-card li {
+      color: #111827 !important;
+    }
+    .content-card p { margin-bottom: 1.25rem; }
+    .content-card h1 { margin-bottom: 1.5rem; }
+    .content-card h2 { margin-top: 1.75rem; margin-bottom: 1rem; border-bottom: 1px solid #e5e7eb; padding-bottom: 0.5rem; }
+    .content-card h3 { margin-top: 1.25rem; margin-bottom: 0.75rem; }
+    .content-card ul, .content-card ol { margin-bottom: 1.25rem; padding-left: 1.5rem; }
+    .content-card li { margin-bottom: 0.5rem; }
+
+    .charter-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 1rem;
+      margin-bottom: 1.5rem;
+      line-height: 1.5;
+    }
+    .charter-table th, 
+    .charter-table td {
+      border: 1px solid #e5e7eb !important;
+      padding: 10px 14px;
+      text-align: left;
+      vertical-align: top;
+      color: #111827 !important;
+      background-color: #ffffff !important;
+    }
+    .charter-table th {
+      background-color: #f9fafb !important;
+      font-weight: 600;
+    }
+    .note-box {
+      background-color: #f8fafc;
+      border-left: 4px solid var(--accent);
+      padding: 1rem 1.25rem;
+      margin-bottom: 1.5rem;
+      border-radius: 0 8px 8px 0;
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="brand" href="index.html">
+        <span class="brand__text">
+          <span class="pill">🟢 Prototype Active</span>
+        </span>
+      </a>
+      <button type="button" class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu">
+        <span class="nav-toggle__bars" aria-hidden="true"><span></span><span></span><span></span></span>
+      </button>
+      <nav class="site-nav" id="site-nav" aria-label="Primary">
+        <a href="index.html">Home</a>
+        <a href="about.html">About Us</a>
+        <a href="sprint1.html">Sprint 1</a>
+        <a href="sprint2.html">Sprint 2</a>
+        <a href="sprint3.html" class="is-active">Sprint 3</a>
+        <a href="sprint4.html">Sprint 4</a>
+        <a href="sprint5.html">Sprint 5</a>
+        <a href="prototype.html">Prototype</a>
+      </nav>
+      <div class="header-actions">
+        <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Switch to light mode">
+          <span data-icon="sun" aria-hidden="true">☀️</span>
+          <span data-icon="moon" aria-hidden="true">🌙</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-hero container">
+      <div class="doc-meta">
+        <span class="pill pill--muted">⚪ Completed</span>
+        <span class="pill pill--locked">Sprint 3 · User &amp; Competitor Research</span>
+      </div>
+      <h1>Sprint 3 Deliverables</h1>
+    </section>
+
+    <section class="section container" style="padding-top: 0;">
+      <div class="tab-nav">
+        <button type="button" class="tab-btn active" onclick="switchTab('web-view', this)">📖 Web View</button>
+        <button type="button" class="tab-btn" onclick="switchTab('pdf-view', this)">📄 PDF</button>
+      </div>
+
+      <div id="web-view" class="tab-pane active">
+        <article class="content-card">
+          <h1>Sprint 3 — User Research &amp; Competitor Intelligence</h1>
+
+          <div class="note-box">
+            <p style="margin: 0;"><strong>Execution Context:</strong> Tolstoi Espino led the live interviews as primary interviewer, while team members Pamela Herrera, Frank Bugarin, Megan Soto, and Anali Bailey took detailed field notes evaluating user habits, competitors, and cancellation friction.</p>
+          </div>
+
+          <!-- Section 1: Standardized Questionnaire -->
+          <h2>1. Standardized Interview Protocol</h2>
+          <p>The team deployed a 6-stage qualitative questionnaire to evaluate how users manage recurring expenses, explore competitor alternatives, and identify pain points in cancellation workflows:</p>
+
+          <ol>
+            <li><strong>Screening:</strong>
+              <ul>
+                <li>Have you ever continued paying for a subscription that you no longer used? Can you tell me about that experience?</li>
+                <li>How many subscriptions do you currently have, and how do you keep track of them?</li>
+              </ul>
+            </li>
+            <li><strong>Last-Time Story:</strong>
+              <ul>
+                <li>When was the last time you used an app or another method to manage your subscriptions? Can you walk me through what you did?</li>
+                <li>Can you tell me about the last time you decided to keep paying for a subscription instead of canceling it?</li>
+              </ul>
+            </li>
+            <li><strong>Alternatives &amp; Workarounds:</strong>
+              <ul>
+                <li>When was the last time you used an app or another method to help manage your budget? What did you use?</li>
+                <li>Have you ever contacted your bank about a subscription charge? Can you tell me what happened?</li>
+                <li>What other methods have you tried to keep track of your subscriptions?</li>
+              </ul>
+            </li>
+            <li><strong>Switching Story &amp; Obstacles:</strong>
+              <ul>
+                <li>Have you ever switched from one subscription or budget management app to another? If so, what made you switch?</li>
+                <li>Was there anything that almost stopped you from switching?</li>
+                <li>What would make you stop using your current method of managing subscriptions?</li>
+              </ul>
+            </li>
+            <li><strong>Time &amp; Money Cost:</strong>
+              <ul>
+                <li>Approximately how much did you spend on subscriptions last month?</li>
+                <li>Can you describe the last time you spent time managing or canceling a subscription? How long did it take?</li>
+              </ul>
+            </li>
+            <li><strong>Referral / Close:</strong>
+              <ul>
+                <li>Do you know anyone else who has experience using subscription management or budgeting apps that we could interview?</li>
+              </ul>
+            </li>
+          </ol>
+
+          <!-- Section 2: Team Interview Notes -->
+          <h2>2. Team Field Notes &amp; Individual Analyses</h2>
+
+          <h3>Frank Bugarin — Synthesis &amp; Major Patterns</h3>
+          <p><strong>Similarities:</strong> All three interviewees have experienced difficult cancellation processes or active measures to prevent unexpected charges. None actively use a third-party subscription manager; all express a clear preference for a simple, non-intrusive method to track recurring charges.</p>
+          <p><strong>Differences across subjects:</strong></p>
+          <ul>
+            <li><em>Felicia:</em> Primarily relies on parents' shared streaming services and uses memory to avoid unwanted charges.</li>
+            <li><em>Itzel:</em> Avoids recurring subscriptions entirely due to previous negative experiences with trapped cancellation flows and unauthorized fees.</li>
+            <li><em>Jane:</em> Uses Apple Settings Subscriptions to track payments and monitor upcoming dates.</li>
+          </ul>
+          <p><strong>Major Patterns &amp; Product Takeaway:</strong> Users are actively concerned about unexpected charges, complex cancellation loops, and the cost of management tools. Our app must prioritize payment reminders, free trial alerts, recurring charge detection, and direct cancellation guidance without adding extra fees.</p>
+
+          <h3>Pamela Herrera — Competitor &amp; Friction Insights</h3>
+          <ul>
+            <li><strong>Rocket Money Analysis (Subject 1):</strong> Rocket Money is recognized by name, but users consider it only after reaching a tipping point of clutter (6+ subscriptions). Casual users prefer memory or immediate cancellations rather than granting third-party tools full access.</li>
+            <li><strong>Predatory Merchant Workflows (Subject 2):</strong> Itzel remained trapped paying $20/month for 3 months for an unused gym membership because the merchant blocked digital cancellation and demanded physical medical notes. Paid budgeting competitors create strong user resistance; our model needs direct cancellation guidance without charging user fees.</li>
+            <li><strong>Apple Settings as a Native Competitor (Subject 3):</strong> Apple Settings provides a frictionless, zero-cost tracking experience for iOS users, creating high inertia. However, Apple only tracks App Store in-app purchases; our value proposition lies in aggregating external merchant charges (gyms, direct credit billing, web trials) that Apple cannot detect.</li>
+          </ul>
+
+          <h3>Megan Soto — Raw Subject Logs</h3>
+          <ul>
+            <li><strong>Felicia:</strong> Spent ~15 minutes navigating a repetitive confirmation loop to cancel Netflix. Does not manage subscriptions herself (uses parents' shared accounts, ~$50/mo total). Remembers an acquaintance considering Rocket Money after losing track of 6+ recurring fees.</li>
+            <li><strong>Itzel:</strong> Paid for an unused gym membership ($20/mo) for 3 full months because the online cancellation workflow demanded medical documentation. Avoids budgeting tools because they charge fees. Previously faced duplicate airline charges and unauthorized supplement pills, requiring card replacement.</li>
+            <li><strong>Jane:</strong> Has HBO Max ($10/mo) and spends $10–$20/mo overall. Stays on top of trial end dates. Relies entirely on the Apple Settings subscriptions menu because it is free and built-in, stating Apple would have to remove the feature for her to consider an alternative.</li>
+          </ul>
+
+          <h3>Anali Bailey — Cancellation Traps &amp; Bank Friction</h3>
+          <ul>
+            <li><strong>Subject 1 (Jane):</strong> Uses iPhone Settings to review account activity. When canceling over the phone directly with merchants, representatives attempt to retain her by offering discounts and perks. Spent over an hour on the phone attempting to cancel a clothing store subscription.</li>
+            <li><strong>Subject 2 (Felicia):</strong> Previously let Netflix bills accumulate after she stopped watching before manually forcing cancellation. Mentioned a friend investigating Rocket Money to manage six untracked recurring charges.</li>
+            <li><strong>Subject 3 (Itzel):</strong> Trapped by a gym membership after finding a cheaper alternative, facing intrusive questions and procedural hurdles during cancellation. Disclosed having to mark a bank card as stolen to recover funds from duplicate billing. Strongly distrusts third-party apps connecting directly to personal bank accounts.</li>
+          </ul>
+
+          <!-- Section 3: Competitor Matrix -->
+          <h2>3. Competitor Intelligence Matrix</h2>
+          <table class="charter-table">
+            <thead>
+              <tr>
+                <th style="width: 20%;">Competitor / Tool</th>
+                <th style="width: 40%;">Observed User Friction &amp; Weakness</th>
+                <th style="width: 40%;">Team 2 Strategic Opportunity</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Rocket Money</strong></td>
+                <td>Requires full banking access; perceived as heavy and only justified for extreme clutter (6+ subscriptions).</td>
+                <td>Deliver a privacy-first, lightweight tracking setup that does not require invasive bank integration.</td>
+              </tr>
+              <tr>
+                <td><strong>Apple Settings Subscriptions</strong></td>
+                <td>Creates ecosystem lock-in, but is strictly restricted to in-app App Store purchases.</td>
+                <td>Cover non-Apple recurring charges: gym memberships, web trials, utility bills, and direct credit card debits.</td>
+              </tr>
+              <tr>
+                <td><strong>Paid Budgeting Apps</strong></td>
+                <td>Users refuse to pay monthly fees just to track where their money is going ("app subscription fatigue").</td>
+                <td>Maintain an accessible model with zero hidden charges during early release phases.</td>
+              </tr>
+              <tr>
+                <td><strong>Merchant Dark Patterns (Gyms, Netflix)</strong></td>
+                <td>Retention loops, 15-minute confirmation mazes, and demands for physical medical notes.</td>
+                <td>Provide verified step-by-step cancellation instructions and deadline alerts to bypass merchant traps.</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <!-- Section 4: Sprint 3 Change Log -->
+          <h2>4. Change Log</h2>
+          <table class="charter-table">
+            <thead>
+              <tr>
+                <th style="width: 25%;">Area</th>
+                <th>Sprint 3 Updates &amp; Justification</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Version &amp; Date</strong></td>
+                <td>Version 3.0.0 · October 19, 2026</td>
+              </tr>
+              <tr>
+                <td><strong>User Research Protocol</strong></td>
+                <td>Formulated standardized 6-category qualitative interview protocol focused on tracking behavior and competitor switching hurdles.</td>
+              </tr>
+              <tr>
+                <td><strong>Competitor Landscape</strong></td>
+                <td>Mapped Rocket Money, Apple Settings, and direct merchant retention loops against team scope boundaries.</td>
+              </tr>
+              <tr>
+                <td><strong>Product Pivot Insight</strong></td>
+                <td>Confirmed that privacy concerns around bank linking and subscription fatigue for management tools require a lightweight, fee-free entry point.</td>
+              </tr>
+            </tbody>
+          </table>
+        </article>
+      </div>
+
+      <!-- Tab PDF View -->
+      <div id="pdf-view" class="tab-pane">
+        <div class="pdf-shell">
+          <div class="pdf-shell__bar">
+            <div class="btn-row">
+              <a class="btn btn--primary btn--sm" href="assets/docs/Sprint 3 - Interview Notes.pdf" download>Download PDF</a>
+              <a class="btn btn--ghost btn--sm" href="assets/docs/Sprint 3 - Interview Notes.pdf" target="_blank" rel="noopener noreferrer">Open in New Tab</a>
+            </div>
+            <span class="pill pill--muted">Official Record · Sprint 3</span>
+          </div>
+          <div style="padding: 1rem;">
+            <iframe
+              src="assets/docs/Sprint 3 - Interview Notes.pdf"
+              title="Sprint 3 deliverables PDF"
+            ></iframe>
+          </div>
+          <p class="pdf-fallback">
+            If the PDF does not display directly in your browser,
+            <a href="assets/docs/Sprint 3 - Interview Notes.pdf" target="_blank" rel="noopener noreferrer">click here to download or open it in a new window</a>.
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <span>Team 2 · UnFee Subscription Manager — CS 4390/5388</span>
+      <a href="prototype.html">Launch Interactive Prototype →</a>
+    </div>
+  </footer>
+
+  <script src="assets/js/main.js"></script>
+  <script>
+    function switchTab(tabId, element) {
+      document.querySelectorAll('.tab-pane').forEach(function(pane) {
+        pane.classList.remove('active');
+      });
+      document.querySelectorAll('.tab-btn').forEach(function(btn) {
+        btn.classList.remove('active');
+      });
+      document.getElementById(tabId).classList.add('active');
+      element.classList.add('active');
+    }
+  </script>
+</body>
+</html>

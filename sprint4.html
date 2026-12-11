@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sprint 4 Deliverables — UnFee</title>
+  <meta name="description" content="Team 2 Living Project Portal for Subscription Manager (UnFee / SubEase) — CS 4390/5388." />
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem("subease-portal-theme");
+        if (t !== "light" && t !== "dark") {
+          t = "dark";
+        }
+        document.documentElement.setAttribute("data-theme", t);
+      } catch (e) {
+        document.documentElement.setAttribute("data-theme", "dark");
+      }
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/style.css" />
+  <style>
+    .tab-nav {
+      display: flex;
+      gap: 12px;
+      margin-bottom: 2rem;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 10px;
+      flex-wrap: wrap;
+    }
+    .tab-btn {
+      background: none;
+      border: 1px solid transparent;
+      font-size: 0.95rem;
+      font-weight: 600;
+      padding: 8px 16px;
+      cursor: pointer;
+      color: var(--muted);
+      border-radius: var(--pill);
+      transition: var(--ease);
+    }
+    .tab-btn:hover {
+      color: var(--text);
+      background: var(--card);
+    }
+    .tab-btn.active {
+      background-color: var(--accent);
+      color: #ffffff;
+    }
+    .tab-pane {
+      display: none;
+    }
+    .tab-pane.active {
+      display: block;
+    }
+    .content-card {
+      background: #ffffff !important;
+      color: #111827 !important;
+      border: 1px solid #e5e7eb !important;
+      border-radius: var(--radius);
+      padding: 2rem;
+      margin-bottom: 2rem;
+      box-shadow: var(--shadow);
+      line-height: 1.6;
+    }
+    .content-card h1, .content-card h2, .content-card h3, .content-card h4,
+    .content-card p, .content-card span, .content-card strong, .content-card li {
+      color: #111827 !important;
+    }
+    .content-card p { margin-bottom: 1.25rem; }
+    .content-card h1 { margin-bottom: 1.5rem; }
+    .content-card h2 { margin-top: 1.75rem; margin-bottom: 1rem; border-bottom: 1px solid #e5e7eb; padding-bottom: 0.5rem; }
+    .content-card h3 { margin-top: 1.25rem; margin-bottom: 0.75rem; }
+    .content-card ul, .content-card ol { margin-bottom: 1.25rem; padding-left: 1.5rem; }
+    .content-card li { margin-bottom: 0.5rem; }
+
+    .charter-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 1rem;
+      margin-bottom: 1.5rem;
+      line-height: 1.5;
+    }
+    .charter-table th, 
+    .charter-table td {
+      border: 1px solid #e5e7eb !important;
+      padding: 10px 14px;
+      text-align: left;
+      vertical-align: top;
+      color: #111827 !important;
+      background-color: #ffffff !important;
+    }
+    .charter-table th {
+      background-color: #f9fafb !important;
+      font-weight: 600;
+    }
+    .sketch-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem;
+      margin-top: 1.5rem;
+      margin-bottom: 2rem;
+    }
+    .sketch-card {
+      border: 1px solid #e5e7eb;
+      border-radius: 12px;
+      padding: 1.25rem;
+      background: #f8fafc;
+    }
+    .sketch-card h4 {
+      margin-top: 0;
+      margin-bottom: 0.5rem;
+      color: #111827;
+    }
+    .sketch-card p {
+      margin-bottom: 0;
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="brand" href="index.html">
+        <span class="brand__text">
+          <span class="pill">🟢 Prototype Active</span>
+        </span>
+      </a>
+      <button type="button" class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu">
+        <span class="nav-toggle__bars" aria-hidden="true"><span></span><span></span><span></span></span>
+      </button>
+      <nav class="site-nav" id="site-nav" aria-label="Primary">
+        <a href="index.html">Home</a>
+        <a href="about.html">About Us</a>
+        <a href="sprint1.html">Sprint 1</a>
+        <a href="sprint2.html">Sprint 2</a>
+        <a href="sprint3.html">Sprint 3</a>
+        <a href="sprint4.html" class="is-active">Sprint 4</a>
+        <a href="sprint5.html">Sprint 5</a>
+        <a href="prototype.html">Prototype</a>
+      </nav>
+      <div class="header-actions">
+        <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Switch to light mode">
+          <span data-icon="sun" aria-hidden="true">☀️</span>
+          <span data-icon="moon" aria-hidden="true">🌙</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-hero container">
+      <div class="doc-meta">
+        <span class="pill pill--muted">⚪ Completed</span>
+        <span class="pill pill--locked">Sprint 4 · Service Levels &amp; UI Prototypes</span>
+      </div>
+      <h1>Sprint 4 Deliverables</h1>
+    </section>
+
+    <section class="section container" style="padding-top: 0;">
+      <!-- Tab Navigation -->
+      <div class="tab-nav">
+        <button type="button" class="tab-btn active" onclick="switchTab('web-view', this)">📖 Web View</button>
+        <button type="button" class="tab-btn" onclick="switchTab('pdf-levels', this)">📄 PDF 1: Service Levels</button>
+        <button type="button" class="tab-btn" onclick="switchTab('pdf-sketches', this)">📄 PDF 2: App Sketches</button>
+      </div>
+
+      <!-- Tab 1: Web View -->
+      <div id="web-view" class="tab-pane active">
+        <article class="content-card">
+          <h1>Sprint 4 — Service Levels, Error Budgets, Postmortem &amp; Sketches</h1>
+
+          <!-- Section 1: Service Targets -->
+          <h2>1. Service Level Indicators, Objectives &amp; Agreements</h2>
+          
+          <h3>Target 1: Unwanted Fees Resolution</h3>
+          <ul>
+            <li><strong>SLI:</strong> The percentage of customer-reported unwanted fee issues that are successfully resolved.</li>
+            <li><strong>SLO:</strong> 99% of customer-reported unwanted fee issues resolved over a 30-day rolling window.</li>
+            <li><strong>SLA:</strong> In case the app fails to meet the unwanted fee resolution threshold, eligible users will receive a 50% partial refund or billing credit applied to that billing cycle.</li>
+          </ul>
+
+          <h3>Target 2: On-Time Renewal Alerts</h3>
+          <ul>
+            <li><strong>SLI:</strong> Percentage of renewal alerts successfully sent at least 48 hours prior to the renewal date over a 30-day window.</li>
+            <li><strong>SLO:</strong> 99% of renewal alerts delivered at least 48 hours prior to renewal, over a 30-day window.</li>
+            <li><strong>SLA:</strong> If on-time notification dispatch falls below 95% in a billing cycle, affected users will receive 1 month of free premium service credits.</li>
+          </ul>
+
+          <table class="charter-table">
+            <thead>
+              <tr>
+                <th>Indicator</th>
+                <th>Target</th>
+                <th>Window</th>
+                <th>Who Measures</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Unwanted fees resolution rate</strong></td>
+                <td>99%</td>
+                <td>30-day rolling window</td>
+                <td>Fixers (Pamela Herrera &amp; Tolstoi Espino), reviewed at the end of each sprint.</td>
+              </tr>
+              <tr>
+                <td><strong>Renewal notifications rate</strong></td>
+                <td>99%</td>
+                <td>30-day rolling window</td>
+                <td>Incident Commander (Anali Bailey), tracked via dispatch service logs weekly.</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <!-- Section 2: Error Budgets and Policies -->
+          <h2>2. Error Budgets &amp; Policies</h2>
+          <p><strong>Error Budget Formula:</strong> <code>Error Budget = 100% - SLO</code></p>
+          <p>
+            <strong>Target 1 Policy:</strong> If the unwanted fees resolution rate spends its 1% error budget in a sprint, then we pause new fee-tracking feature deployments and prioritize resolving the backlog of open fee disputes, decided by Fixers (Pamela Herrera and Tolstoi Espino), and we tell the Instructor and affected users within 24 hours.
+          </p>
+
+          <table class="charter-table">
+            <thead>
+              <tr>
+                <th>Field</th>
+                <th>Objective 1 (Fee Disputes)</th>
+                <th>Objective 2 (Renewal Alerts)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Objective</strong></td>
+                <td>99% of customer-reported unwanted fee issues resolved over a 30-day rolling window.</td>
+                <td>99% of renewal alerts delivered at least 48 hours prior to renewal.</td>
+              </tr>
+              <tr>
+                <td><strong>Budget</strong></td>
+                <td>1% (up to 1 unresolved fee issue per 100 reported issues per sprint).</td>
+                <td>1% allowable dispatch failure rate.</td>
+              </tr>
+              <tr>
+                <td><strong>Policy Action</strong></td>
+                <td>Pause new fee-resolution feature releases, audit failed fee cases, and dedicate sprint capacity to clearing unresolved fee disputes.</td>
+                <td>Pause new notification features and focus engineering capacity on fixing underlying delivery/dispatch issues.</td>
+              </tr>
+              <tr>
+                <td><strong>Owner</strong></td>
+                <td>Pamela Herrera &amp; Tolstoi Espino (Fixers)</td>
+                <td>Anali Bailey (Incident Commander)</td>
+              </tr>
+              <tr>
+                <td><strong>Who we tell, and when</strong></td>
+                <td>The Instructor when it is time to report or within 24 hours.</td>
+                <td>The Instructor within 24 hours.</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <!-- Section 3: Escalation Matrix -->
+          <h2>3. Incident Escalation Matrix</h2>
+          <table class="charter-table">
+            <thead>
+              <tr>
+                <th>Level</th>
+                <th>Example on Our Living Portal</th>
+                <th>Start Fixing</th>
+                <th>Tell the Instructor</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Severity 1</strong></td>
+                <td>Information not properly displayed, text in wrong areas.</td>
+                <td>In 30 minutes</td>
+                <td>In 1 hour</td>
+              </tr>
+              <tr>
+                <td><strong>Severity 2</strong></td>
+                <td>Light/Dark mode toggle not adjusting font color for readable contrast.</td>
+                <td>In 1 hour</td>
+                <td>In 2 hours</td>
+              </tr>
+              <tr>
+                <td><strong>Severity 3</strong></td>
+                <td>Active sprint link not transferring users to the sprint information (broken link).</td>
+                <td>In 2 hours</td>
+                <td>In 3 hours</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <p><strong>Incident Response Roles:</strong></p>
+          <ul>
+            <li><strong>Incident Commander:</strong> Anali Bailey</li>
+            <li><strong>Fixers:</strong> Pamela Herrera, Tolstoi Espino</li>
+            <li><strong>Communicator:</strong> Megan Soto</li>
+            <li><strong>Support / Quality Assurance:</strong> Frank Bugarin</li>
+          </ul>
+
+          <!-- Section 4: Blameless Review / Postmortem -->
+          <h2>4. Blameless Review: Delays in Integrating Team Contributions</h2>
+          <ol>
+            <li><strong>Summary:</strong> During Sprint 3, our team experienced delays when combining individual contributions into our project website. Team members worked on assigned sections, but integrating everyone's work took longer than anticipated as the submission deadline approached.</li>
+            <li><strong>Impact:</strong> The integration overhead reduced the remaining window available to review the live portal, verify that all sections were rendered accurately, and eliminate formatting errors prior to official submission.</li>
+            <li><strong>Timeline:</strong>
+              <ul>
+                <li><em>Before deadline:</em> Team members completed their assigned sections independently.</li>
+                <li><em>Approaching deadline:</em> The team began combining individual contributions into the website codebase.</li>
+                <li><em>During integration:</em> Merging and formatting disparate sections required substantially more time than planned.</li>
+                <li><em>Before submission:</em> The team finalized and published the portal update.</li>
+              </ul>
+            </li>
+            <li><strong>Contributing Causes:</strong> The team did not allocate sufficient dedicated time for multi-author integration and lacked an internal freeze milestone ahead of the final delivery deadline.</li>
+            <li><strong>What Went Well:</strong> Every member completed their portion diligently, and the team collaborated effectively under pressure to successfully publish all deliverables.</li>
+            <li><strong>Action Items:</strong>
+              <ul>
+                <li><strong>Internal Deadline:</strong> Require individual contributions to be ready 24 hours prior to the official portal deadline.</li>
+                <li><strong>Integration Buffer:</strong> Reserve dedicated integration windows for merging and styling code.</li>
+                <li><strong>Final Review Checklist:</strong> Run cross-browser and link audits before final submission.</li>
+              </ul>
+              <p style="margin-top: 0.75rem;"><em>Owners: Assigned integration members · Due Date: Before next sprint submission.</em></p>
+            </li>
+          </ol>
+
+          <!-- Section 5: UI/UX Sketches -->
+          <h2>5. Application Sketches &amp; Core Workflows</h2>
+          <div class="sketch-grid">
+            <div class="sketch-card">
+              <h4>Sketch 1: Cancellation Flow</h4>
+              <p>Step-by-step guidance providing direct navigation links and explicit bypass instructions to cancel services like Netflix, Hulu, or Planet Fitness.</p>
+            </div>
+            <div class="sketch-card">
+              <h4>Sketch 2: Centralized Dashboard</h4>
+              <p>Compiled ledger displaying monthly recurring obligations ($78.95/mo), upcoming due dates, and frequent charges.</p>
+            </div>
+            <div class="sketch-card">
+              <h4>Sketch 3: Savings Tracker</h4>
+              <p>Cumulative visual calculation of money saved by canceling unused subscriptions, showing avoided waste.</p>
+            </div>
+            <div class="sketch-card">
+              <h4>Sketch 4: Renewal Alert Modal</h4>
+              <p>Timely pop-up notification warning users 48 hours in advance with direct "Keep" vs. "Cancel" action buttons.</p>
+            </div>
+          </div>
+
+          <!-- Section 6: Change Log -->
+          <h2>6. Change Log</h2>
+          <table class="charter-table">
+            <thead>
+              <tr>
+                <th style="width: 25%;">Area</th>
+                <th>Sprint 4 Updates &amp; Justification</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Version &amp; Date</strong></td>
+                <td>Version 4.0.0 · November 2, 2026</td>
+              </tr>
+              <tr>
+                <td><strong>Reliability Engineering</strong></td>
+                <td>Formalized 2 operational Targets (SLI, SLO, SLA) for fee disputes and renewal alerts with 1% Error Budgets.</td>
+              </tr>
+              <tr>
+                <td><strong>Governance Policies</strong></td>
+                <td>Implemented an Error Budget Policy halting new features when dispute/alert reliability degrades, plus a 3-tier Incident Escalation Matrix.</td>
+              </tr>
+              <tr>
+                <td><strong>Process Improvement</strong></td>
+                <td>Published a Blameless Postmortem resolving Sprint 3 integration bottlenecks through strict internal deadlines.</td>
+              </tr>
+              <tr>
+                <td><strong>UI Architecture</strong></td>
+                <td>Integrated 4 foundational paper sketches outlining cancellation paths, dashboard aggregation, savings analytics, and alert dialogs.</td>
+              </tr>
+            </tbody>
+          </table>
+        </article>
+      </div>
+
+      <!-- Tab 2: PDF Service Levels -->
+      <div id="pdf-levels" class="tab-pane">
+        <div class="pdf-shell">
+          <div class="pdf-shell__bar">
+            <div class="btn-row">
+              <a class="btn btn--primary btn--sm" href="assets/docs/Service Levels_Team2.pdf" download>Download PDF</a>
+              <a class="btn btn--ghost btn--sm" href="assets/docs/Service Levels_Team2.pdf" target="_blank" rel="noopener noreferrer">Open in New Tab</a>
+            </div>
+            <span class="pill pill--muted">Official Record · Service Levels &amp; Postmortem</span>
+          </div>
+          <div style="padding: 1rem;">
+            <iframe
+              src="assets/docs/Service Levels_Team2.pdf"
+              title="Sprint 4 Service Levels PDF"
+            ></iframe>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tab 3: PDF Sketches -->
+      <div id="pdf-sketches" class="tab-pane">
+        <div class="pdf-shell">
+          <div class="pdf-shell__bar">
+            <div class="btn-row">
+              <a class="btn btn--primary btn--sm" href="assets/docs/Subscription_Manager_App_Sketches_Team2.pdf" download>Download PDF</a>
+              <a class="btn btn--ghost btn--sm" href="assets/docs/Subscription_Manager_App_Sketches_Team2.pdf" target="_blank" rel="noopener noreferrer">Open in New Tab</a>
+            </div>
+            <span class="pill pill--muted">Official Record · UI Sketches</span>
+          </div>
+          <div style="padding: 1rem;">
+            <iframe
+              src="assets/docs/Subscription Manager App_Sketches_Team2.pdf"
+              title="Sprint 4 Sketches PDF"
+            ></iframe>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <span>Team 2 · UnFee Subscription Manager — CS 4390/5388</span>
+      <a href="prototype.html">Launch Interactive Prototype →</a>
+    </div>
+  </footer>
+
+  <script src="assets/js/main.js"></script>
+  <script>
+    function switchTab(tabId, element) {
+      document.querySelectorAll('.tab-pane').forEach(function(pane) {
+        pane.classList.remove('active');
+      });
+      document.querySelectorAll('.tab-btn').forEach(function(btn) {
+        btn.classList.remove('active');
+      });
+      document.getElementById(tabId).classList.add('active');
+      element.classList.add('active');
+    }
+  </script>
+</body>
+</html>

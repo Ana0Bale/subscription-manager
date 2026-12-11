@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sprint 5 Deliverables — UnFee</title>
+  <meta name="description" content="Sprint 5 Deliverables for Team 2 Subscription Manager (UnFee): High-fidelity UI mockups and design write-up." />
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem("subease-portal-theme");
+        if (t !== "light" && t !== "dark") {
+          t = "dark";
+        }
+        document.documentElement.setAttribute("data-theme", t);
+      } catch (e) {
+        document.documentElement.setAttribute("data-theme", "dark");
+      }
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/style.css" />
+  <style>
+    .view-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 2rem;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 10px;
+    }
+    .view-tab {
+      background: none;
+      border: 1px solid transparent;
+      font-family: inherit;
+      font-size: 0.95rem;
+      font-weight: 600;
+      padding: 8px 16px;
+      cursor: pointer;
+      color: var(--muted);
+      border-radius: var(--pill);
+      transition: var(--ease);
+    }
+    .view-tab:hover {
+      color: var(--text);
+      background: var(--card);
+    }
+    .view-tab.is-active {
+      background-color: var(--accent);
+      color: #ffffff;
+    }
+    .doc-panel {
+      display: none;
+    }
+    .doc-panel.is-active {
+      display: block;
+    }
+    .doc-sheet {
+      background: #ffffff;
+      color: #111827;
+      border: 1px solid #e5e7eb;
+      border-radius: var(--radius);
+      padding: 2rem;
+      margin-bottom: 2rem;
+      box-shadow: var(--shadow);
+    }
+    .doc-sheet h2 {
+      font-size: 1.85rem;
+      font-weight: 800;
+      margin-bottom: 1.5rem;
+      color: #0f172a;
+    }
+    .doc-sheet h3 {
+      font-size: 1.3rem;
+      font-weight: 700;
+      margin-top: 2rem;
+      margin-bottom: 0.75rem;
+      padding-bottom: 0.4rem;
+      border-bottom: 1px solid #e2e8f0;
+      color: #0f172a;
+    }
+    .doc-sheet h4 {
+      font-size: 1.05rem;
+      font-weight: 700;
+      margin-top: 1.25rem;
+      margin-bottom: 0.4rem;
+      color: #1e293b;
+    }
+    .doc-sheet p, .doc-sheet li {
+      color: #334155;
+      line-height: 1.65;
+    }
+    .doc-sheet ul, .doc-sheet ol {
+      padding-left: 1.35rem;
+      margin-bottom: 1rem;
+    }
+    .doc-sheet li {
+      margin-bottom: 0.5rem;
+    }
+    .doc-sheet table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 1.25rem 0;
+      font-size: 0.92rem;
+    }
+    .doc-sheet th, .doc-sheet td {
+      border: 1px solid #cbd5e1;
+      padding: 0.7rem 0.85rem;
+      text-align: left;
+      color: #1e293b;
+    }
+    .doc-sheet th {
+      background: #f1f5f9;
+      font-weight: 700;
+    }
+    .pdf-embed {
+      width: 100%;
+      height: 850px;
+      border: 1px solid #cbd5e1;
+      border-radius: 12px;
+      display: block;
+    }
+    @media (max-width: 640px) {
+      .doc-sheet {
+        padding: 1.35rem;
+      }
+      .pdf-embed {
+        height: 520px;
+      }
+    }
+
+    
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="brand" href="index.html">
+        <span class="brand__text">
+          <span class="pill">🟢 Prototype Active</span>
+        </span>
+      </a>
+      <button type="button" class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu">
+        <span class="nav-toggle__bars" aria-hidden="true"><span></span><span></span><span></span></span>
+      </button>
+      <nav class="site-nav" id="site-nav" aria-label="Primary">
+        <a href="index.html">Home</a>
+        <a href="about.html">About Us</a>
+        <a href="sprint1.html">Sprint 1</a>
+        <a href="sprint2.html">Sprint 2</a>
+        <a href="sprint3.html">Sprint 3</a>
+        <a href="sprint4.html">Sprint 4</a>
+        <a href="sprint5.html" class="is-active">Sprint 5</a>
+        <a href="prototype.html">Prototype</a>
+      </nav>
+      <div class="header-actions">
+        <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Switch to light mode">
+          <span data-icon="sun" aria-hidden="true">☀️</span>
+          <span data-icon="moon" aria-hidden="true">🌙</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-hero container">
+      <div class="doc-meta">
+        <span class="pill pill--muted">⚪ Completed</span>
+        <span class="pill pill--locked">Sprint 5 · High-Fidelity UI &amp; Design Rationale</span>
+      </div>
+      <h1>Sprint 5 Deliverables</h1>
+    </section>
+
+    <section class="section container" style="padding-top: 0;">
+      <!-- View Switcher Tabs -->
+      <div class="view-tabs" role="tablist" aria-label="Sprint 5 Deliverable Views">
+        <button type="button" class="view-tab is-active" data-target="panel-web" role="tab" aria-selected="true">📖 Web View</button>
+        <button type="button" class="view-tab" data-target="panel-pdf1" role="tab" aria-selected="false">📄 PDF 1: UnFee Mockups</button>
+        <button type="button" class="view-tab" data-target="panel-pdf2" role="tab" aria-selected="false">📄 PDF 2: Design Write-Up</button>
+      </div>
+
+      <!-- PANEL 1: WEB VIEW -->
+      <section id="panel-web" class="doc-panel is-active">
+        <div class="doc-sheet">
+          <h2>Sprint 5 — UnFee High-Fidelity Mockups &amp; UX Design Write-Up</h2>
+
+          <h3>1. Product Vision &amp; Design Objectives</h3>
+          <p>
+            In Sprint 5, Team 2 translated our Sprint 3 user research and Sprint 4 reliability commitments into high-fidelity interactive mobile prototypes for <strong>UnFee</strong>. The interface eliminates hidden recurring charges, counters vendor cancellation dark patterns, and surfaces upcoming renewal alerts at least 48 hours before billing.
+          </p>
+          <ul>
+            <li><strong>Immediate Spend Clarity:</strong> Users see total monthly obligations and upcoming renewals on the primary Home screen without digging through nested menus.</li>
+            <li><strong>Anti-Dark-Pattern Cancellation:</strong> Direct, plain-language cancellation instructions and links bypass multi-step retention traps.</li>
+            <li><strong>Proactive Renewal Alerts:</strong> Time-sensitive reminders (Tomorrow, Nov 15, Nov 18) empower users to act before unwanted charges post.</li>
+          </ul>
+
+          <h3>2. High-Fidelity Screen Flows &amp; Team Ownership</h3>
+          <table>
+            <thead>
+              <tr>
+                <th>Module / Flow</th>
+                <th>Key Screens Designed</th>
+                <th>Owner</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Home &amp; Account Creation</strong></td>
+                <td>Onboarding account setup, personalized greeting, monthly spend overview, upcoming charges card, and bottom navigation bar (Home, Subscriptions, Insights, Account).</td>
+                <td>Pamela Herrera</td>
+              </tr>
+              <tr>
+                <td><strong>Home Scroll &amp; Manage Subscriptions</strong></td>
+                <td>Scrolled dashboard state, active subscription cards, quick-action triggers, and subscription management view.</td>
+                <td>Anali Bailey</td>
+              </tr>
+              <tr>
+                <td><strong>Subscriptions &amp; Cancellation Instructions</strong></td>
+                <td>Browseable subscription directory, individual service detail view, and step-by-step cancellation instructions.</td>
+                <td>Megan Soto</td>
+              </tr>
+              <tr>
+                <td><strong>Notifications &amp; Renewal Alerts</strong></td>
+                <td>Upcoming renewal timeline (Tomorrow, Nov 15, Nov 18), 48-hour advance billing warnings, and direct "Keep" or "Cancel" actions.</td>
+                <td>Tolstoi Espino</td>
+              </tr>
+              <tr>
+                <td><strong>Settings &amp; Account Preferences</strong></td>
+                <td>Notification lead-time controls, account security settings, and user preference management.</td>
+                <td>Frank Bugarin</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <h3>3. UX Design Decisions &amp; Traceability</h3>
+          <h4>Decision 1: Bottom Tab Navigation (4 Core Destinations)</h4>
+          <p>
+            Structured around <em>Home</em>, <em>Subscriptions</em>, <em>Insights</em>, and <em>Account</em> so users can audit recurring expenses or reach cancellation instructions in two taps or fewer.
+          </p>
+
+          <h4>Decision 2: High-Contrast Status &amp; Renewal Hierarchy</h4>
+          <p>
+            Upcoming charges are grouped chronologically (e.g., <em>Tomorrow</em>, <em>Nov 15</em>, <em>Nov 18</em>) with clear dollar amounts and billing cadence labels, directly supporting our Sprint 4 SLO of delivering 99% of renewal alerts at least 48 hours in advance.
+          </p>
+
+          <h4>Decision 3: Guided Offboarding Over Friction</h4>
+          <p>
+            Rather than burying cancellation options under account sub-menus, each subscription card exposes a clear cancellation path with step-by-step instructions tailored to the merchant.
+          </p>
+
+          <h3>4. Artifact Reference</h3>
+          <table>
+            <thead>
+              <tr>
+                <th>Deliverable</th>
+                <th>File Name</th>
+                <th>Contents</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>PDF 1: High-Fidelity Mockups</strong></td>
+                <td><code>unfee_mockups.pdf</code></td>
+                <td>Complete Figma frame export across all 5 team modules.</td>
+              </tr>
+              <tr>
+                <td><strong>PDF 2: Design Write-Up</strong></td>
+                <td><code>Write up.pdf</code></td>
+                <td>UX rationale, design system choices, user flows, and Sprint 3–4 alignment.</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <h3>5. Change Log</h3>
+          <table>
+            <thead>
+              <tr>
+                <th>Area</th>
+                <th>Sprint 5 Updates &amp; Justification</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Version &amp; Date</strong></td>
+                <td>Version 5.0.0 · November 16, 2026</td>
+              </tr>
+              <tr>
+                <td><strong>UI Prototyping</strong></td>
+                <td>Upgraded Sprint 4 paper sketches into high-fidelity Figma screens for UnFee (<code>unfee_mockups.pdf</code>).</td>
+              </tr>
+              <tr>
+                <td><strong>Design Documentation</strong></td>
+                <td>Published the Sprint 5 UX Design Write-Up (<code>Write up.pdf</code>) documenting screen flows, visual hierarchy, and anti-dark-pattern rationale.</td>
+              </tr>
+              <tr>
+                <td><strong>Portal Integration</strong></td>
+                <td>Added Sprint 5 deliverable switcher (Web View, PDF 1, PDF 2) and updated the Living Project Portal roadmap.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- PANEL 2: PDF 1 -->
+      <section id="panel-pdf1" class="doc-panel">
+        <div class="doc-sheet">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:1rem; margin-bottom:1rem;">
+            <h2 style="margin:0;">PDF 1: UnFee High-Fidelity Mockups</h2>
+            <a class="btn btn--primary btn--sm" href="assets/docs/unfee_mockups.pdf" target="_blank" rel="noopener noreferrer">Open in New Tab ↗</a>
+          </div>
+          <iframe class="pdf-embed" src="assets/docs/unfee_mockups.pdf" title="unfee_mockups.pdf"></iframe>
+        </div>
+      </section>
+
+      <!-- PANEL 3: PDF 2 -->
+      <section id="panel-pdf2" class="doc-panel">
+        <div class="doc-sheet">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:1rem; margin-bottom:1rem;">
+            <h2 style="margin:0;">PDF 2: Sprint 5 Design Write-Up</h2>
+            <a class="btn btn--primary btn--sm" href="assets/docs/Write%20up.pdf" target="_blank" rel="noopener noreferrer">Open in New Tab ↗</a>
+          </div>
+          <iframe class="pdf-embed" src="assets/docs/Write%20up.pdf" title="Write up.pdf"></iframe>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <span>Team 2 · UnFee Subscription Manager — CS 4390/5388</span>
+      <a href="prototype.html">Launch Interactive Prototype →</a>
+    </div>
+  </footer>
+
+  <script src="assets/js/main.js"></script>
+  <script>
+    (function () {
+      var tabs = document.querySelectorAll(".view-tab");
+      var panels = document.querySelectorAll(".doc-panel");
+      tabs.forEach(function (tab) {
+        tab.addEventListener("click", function () {
+          var targetId = tab.getAttribute("data-target");
+          tabs.forEach(function (t) {
+            t.classList.remove("is-active");
+            t.setAttribute("aria-selected", "false");
+          });
+          panels.forEach(function (p) {
+            p.classList.remove("is-active");
+          });
+          tab.classList.add("is-active");
+          tab.setAttribute("aria-selected", "true");
+          var targetPanel = document.getElementById(targetId);
+          if (targetPanel) targetPanel.classList.add("is-active");
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
